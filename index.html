@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Story Time · وقت القصة</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0F1923;--bg2:#1C2B3A;--bg3:#243447;--text:#F0F4F8;--muted:#7A95AD;--border:rgba(255,255,255,.08);--shadow:0 20px 60px rgba(0,0,0,.5);}
+[data-theme="light"]{--bg:#F5F0E8;--bg2:#FFFFFF;--bg3:#EDE8E0;--text:#1a2030;--muted:#5A6A80;--border:rgba(0,0,0,.08);--shadow:0 8px 40px rgba(0,0,0,.1);}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:'Baloo 2',cursive;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;transition:background .35s,color .35s;}
+.bgc{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.bgs{position:absolute;background:white;border-radius:50%;animation:tw 3s ease-in-out infinite alternate;}
+[data-theme="light"] .bgs{background:#6C63FF;opacity:.06!important;}
+@keyframes tw{0%{opacity:.05;}100%{opacity:.5;transform:scale(1.4);}}
+header{position:relative;z-index:20;background:linear-gradient(135deg,#1a1a4e,#1565C0,#0288D1);padding:18px 20px 0;text-align:center;overflow:hidden;}
+[data-theme="light"] header{background:linear-gradient(135deg,#1565C0,#0288D1,#26C6DA);}
+.hstars{position:absolute;inset:0;pointer-events:none;}
+.hdot{position:absolute;background:white;border-radius:50%;animation:tw 2s ease-in-out infinite alternate;}
+.hglobe{font-size:2.4rem;display:inline-block;animation:gb 2.5s ease-in-out infinite;}
+@keyframes gb{0%,100%{transform:translateY(0);}50%{transform:translateY(-7px);}}
+header h1{font-family:'Baloo 2',cursive;font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800;background:linear-gradient(90deg,#FFE66D,#FF6B6B,#4ECDC4,#FFE66D);background-size:200%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 4s linear infinite;margin:4px 0 2px;}
+@keyframes shimmer{0%{background-position:0%;}100%{background-position:200%;}}
+.hsub{font-family:'Tajawal',sans-serif;color:rgba(255,255,255,.75);font-size:.95rem;font-weight:600;}
+.theme-btn{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .3s;backdrop-filter:blur(8px);}
+.theme-btn:hover{background:rgba(255,255,255,.22);transform:rotate(20deg);}
+.xp-strip{background:rgba(0,0,0,.15);border-radius:0 0 16px 16px;padding:8px 20px 12px;display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;}
+.streak{font-family:'Baloo 2',cursive;font-size:.88rem;color:#FFD740;background:rgba(255,255,255,.1);border-radius:50px;padding:3px 13px;}
+.xprow{display:flex;align-items:center;gap:8px;}
+.xpbg{width:120px;height:10px;background:rgba(255,255,255,.18);border-radius:50px;overflow:hidden;}
+.xpfill{height:100%;background:linear-gradient(90deg,#FFD740,#FF6B6B);border-radius:50px;transition:width .6s;}
+.xptxt{font-family:'Baloo 2',cursive;font-size:.8rem;color:#FFD740;}
+.snav-wrap{position:relative;z-index:10;padding:16px 14px 4px;}
+.snav-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;}
+.snav-row::-webkit-scrollbar{display:none;}
+.snav{flex-shrink:0;font-family:'Baloo 2',cursive;font-weight:700;font-size:.85rem;padding:8px 16px;border-radius:50px;border:2px solid var(--border);background:var(--bg2);color:var(--muted);cursor:pointer;transition:all .22s;white-space:nowrap;}
+.snav:hover{color:var(--text);transform:translateY(-2px);}
+.snav.active{color:white!important;border-color:transparent;transform:translateY(-2px);}
+main{position:relative;z-index:5;max-width:820px;margin:0 auto;padding:20px 14px 80px;}
+.book{display:none;}.book.active{display:block;animation:fadeUp .45s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+.book-cover{background:var(--bg2);border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border);transition:background .35s;}
+.cover-page{display:flex;flex-direction:column;align-items:center;padding:32px 20px 28px;text-align:center;}
+.cover-emoji{font-size:4rem;margin-bottom:12px;display:inline-block;animation:gb 3s ease-in-out infinite;}
+.cover-title{font-family:'Baloo 2',cursive;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;margin-bottom:4px;}
+.cover-title-ar{font-family:'Tajawal',sans-serif;font-size:1.1rem;color:var(--muted);font-weight:700;margin-bottom:14px;}
+.cover-desc{font-family:'Tajawal',sans-serif;color:var(--muted);font-size:.95rem;max-width:480px;line-height:1.7;margin-bottom:20px;}
+.cover-meta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-bottom:24px;}
+.meta-badge{font-family:'Baloo 2',cursive;font-size:.78rem;font-weight:700;padding:5px 14px;border-radius:50px;border:1.5px solid var(--border);background:var(--bg3);color:var(--muted);}
+.start-btn{font-family:'Baloo 2',cursive;font-weight:800;font-size:1.1rem;padding:13px 36px;border:none;border-radius:50px;cursor:pointer;color:white;transition:all .25s;box-shadow:0 6px 20px rgba(0,0,0,.2);}
+.start-btn:hover{transform:translateY(-3px) scale(1.04);filter:brightness(1.12);}
+.reader{display:none;}.reader.open{display:block;}
+.story-progress{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border);}
+.prog-back{font-family:'Baloo 2',cursive;font-size:.85rem;padding:6px 16px;border:none;border-radius:50px;background:rgba(255,255,255,.08);color:var(--muted);cursor:pointer;transition:all .2s;}
+.prog-back:hover{background:rgba(255,255,255,.15);color:var(--text);}
+.prog-bar-wrap{flex:1;height:8px;background:rgba(255,255,255,.1);border-radius:50px;overflow:hidden;}
+.prog-bar{height:100%;border-radius:50px;transition:width .5s ease;}
+.prog-pages{font-family:'Baloo 2',cursive;font-size:.82rem;color:var(--muted);white-space:nowrap;}
+.page-illus{width:100%;background:var(--bg3);min-height:200px;display:flex;align-items:center;justify-content:center;font-size:6rem;padding:20px 0;}
+.page-text{padding:22px 24px 16px;}
+.page-en{font-family:'Baloo 2',cursive;font-size:clamp(1rem,2.8vw,1.3rem);line-height:2;color:var(--text);margin-bottom:14px;}
+.page-en .w{cursor:pointer;border-radius:6px;padding:1px 3px;transition:all .15s;display:inline;}
+.page-en .w:hover{background:rgba(255,255,255,.12);}
+.page-en .w.hl{background:rgba(255,230,109,.28);color:#FFE66D;}
+.page-ar{font-family:'Tajawal',sans-serif;font-size:clamp(.95rem,2.5vw,1.15rem);color:var(--muted);direction:rtl;text-align:right;line-height:2;font-weight:600;border-top:1px solid var(--border);padding-top:12px;}
+.page-ar.hl-ar{color:#4ECDC4;}
+.page-controls{display:flex;align-items:center;gap:10px;padding:12px 20px 18px;flex-wrap:wrap;}
+.pcbtn{display:flex;align-items:center;gap:6px;font-family:'Baloo 2',cursive;font-weight:700;font-size:.86rem;padding:8px 16px;border-radius:50px;border:none;cursor:pointer;transition:all .2s;flex-shrink:0;}
+.pcbtn:hover{transform:translateY(-2px);filter:brightness(1.1);}
+.pcbtn:disabled{opacity:.45;cursor:default;transform:none!important;filter:none!important;}
+.btn-en{background:linear-gradient(135deg,#FF6B6B,#FF8E53);color:white;box-shadow:0 3px 14px rgba(255,107,107,.28);}
+.btn-ar{background:linear-gradient(135deg,#4ECDC4,#1abc9c);color:white;box-shadow:0 3px 14px rgba(78,205,196,.25);}
+.btn-both{background:linear-gradient(135deg,#9C6FDE,#4ECDC4);color:white;box-shadow:0 3px 14px rgba(156,111,222,.25);}
+.btn-show{background:var(--bg3);color:var(--muted);border:1.5px solid var(--border);}
+.btn-show.on{background:rgba(74,222,128,.1);color:#4ADE80;border-color:#4ADE80;}
+.vocab-bar{padding:0 20px 16px;}
+.vocab-title{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px;}
+.vocab-row{display:flex;flex-wrap:wrap;gap:7px;}
+.vchip{display:flex;align-items:center;gap:5px;background:var(--bg3);border:1.5px solid var(--border);border-radius:50px;padding:5px 12px;cursor:pointer;transition:all .2s;}
+.vchip:hover{background:rgba(255,255,255,.1);transform:translateY(-2px);}
+.ven{font-family:'Baloo 2',cursive;font-size:.82rem;color:var(--text);font-weight:700;}
+.var{font-family:'Tajawal',sans-serif;font-size:.8rem;color:var(--muted);}
+.game-section{margin:0 16px 16px;background:var(--bg3);border-radius:20px;padding:18px;border:1px solid var(--border);}
+.game-title{font-family:'Baloo 2',cursive;font-size:1rem;font-weight:800;margin-bottom:12px;}
+.game-sentence{font-family:'Baloo 2',cursive;font-size:1rem;color:var(--text);margin-bottom:12px;line-height:2;}
+.blank{display:inline-block;min-width:70px;height:26px;border-bottom:2.5px solid var(--muted);margin:0 4px;text-align:center;color:var(--text);font-weight:700;cursor:default;vertical-align:bottom;transition:all .3s;}
+.blank.filled{border-color:#4ECDC4;color:#4ECDC4;}
+.blank.wrong{border-color:#F87171;color:#F87171;animation:shake .3s ease;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
+.word-bank{display:flex;flex-wrap:wrap;gap:8px;}
+.wb-word{font-family:'Baloo 2',cursive;font-weight:700;font-size:.9rem;padding:7px 16px;border-radius:50px;border:2px solid var(--border);background:var(--bg2);color:var(--text);cursor:pointer;transition:all .2s;}
+.wb-word:hover:not(.used){background:rgba(156,111,222,.15);border-color:#9C6FDE;transform:scale(1.05);}
+.wb-word.used{opacity:.3;cursor:default;}
+.game-fb{font-family:'Baloo 2',cursive;font-size:.95rem;text-align:center;margin-top:10px;min-height:24px;}
+.game-reset{display:none;margin:8px auto 0;font-family:'Baloo 2',cursive;font-weight:700;font-size:.85rem;padding:6px 18px;border:none;border-radius:50px;background:rgba(255,255,255,.1);color:var(--text);cursor:pointer;}
+.quiz-section{margin:0 16px 16px;background:var(--bg3);border-radius:20px;padding:18px;border:1px solid var(--border);}
+.quiz-title{font-family:'Baloo 2',cursive;font-size:1rem;font-weight:800;margin-bottom:12px;}
+.quiz-q{font-family:'Baloo 2',cursive;font-size:.98rem;color:var(--text);margin-bottom:12px;}
+.quiz-opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px;}
+.qopt{padding:11px 10px;border:2px solid var(--border);border-radius:12px;background:var(--bg2);font-family:'Tajawal',sans-serif;font-weight:700;font-size:.9rem;color:var(--text);cursor:pointer;transition:all .15s;text-align:center;}
+.qopt:hover:not(:disabled){border-color:#9C6FDE;background:rgba(156,111,222,.12);}
+.qopt.ok{border-color:#4ADE80;background:rgba(74,222,128,.12);color:#4ADE80;}
+.qopt.no{border-color:#F87171;background:rgba(248,113,113,.12);color:#F87171;}
+.quiz-fb{font-family:'Baloo 2',cursive;font-size:1rem;text-align:center;min-height:26px;}
+.quiz-nxt{display:none;margin:10px auto 0;font-family:'Baloo 2',cursive;font-weight:700;font-size:.88rem;padding:7px 22px;border:none;border-radius:50px;background:rgba(255,255,255,.1);color:var(--text);cursor:pointer;transition:all .2s;}
+.quiz-nxt:hover{background:rgba(255,255,255,.18);}
+.page-nav{display:flex;align-items:center;justify-content:space-between;padding:10px 20px 20px;gap:12px;}
+.nav-arr{font-family:'Baloo 2',cursive;font-weight:800;font-size:1rem;padding:11px 26px;border:none;border-radius:50px;cursor:pointer;transition:all .22s;flex-shrink:0;}
+.nav-arr:hover:not(:disabled){transform:translateY(-2px) scale(1.04);}
+.nav-arr:disabled{opacity:.3;cursor:default;}
+.nav-prev{background:var(--bg3);color:var(--muted);border:1.5px solid var(--border);}
+.nav-next{color:white;box-shadow:0 4px 16px rgba(0,0,0,.2);}
+.pdots{display:flex;gap:6px;align-items:center;}
+.pdot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.15);cursor:pointer;transition:all .3s;}
+.pdot.active{width:22px;border-radius:4px;}
+.completion-wrap{text-align:center;padding:36px 24px;}
+.comp-trophy{font-size:5rem;animation:tpop .7s ease;}
+@keyframes tpop{from{transform:scale(.3) rotate(-20deg);}to{transform:scale(1);}}
+.comp-title{font-family:'Baloo 2',cursive;font-size:2rem;font-weight:800;margin:12px 0 6px;}
+.comp-sub{font-family:'Tajawal',sans-serif;color:var(--muted);font-size:1rem;font-weight:700;margin-bottom:18px;}
+.comp-stars{font-size:2.5rem;letter-spacing:6px;margin-bottom:18px;}
+.comp-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.comp-btn{font-family:'Baloo 2',cursive;font-weight:800;font-size:1rem;padding:11px 28px;border:none;border-radius:50px;cursor:pointer;color:white;transition:all .22s;}
+.comp-btn:hover{transform:scale(1.06);}
+.cp{position:fixed;pointer-events:none;border-radius:3px;animation:cfall 2.6s ease-in forwards;z-index:9999;}
+@keyframes cfall{0%{opacity:1;transform:translateY(-10px) rotate(0);}100%{opacity:0;transform:translateY(105vh) rotate(720deg);}}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(60px);background:var(--bg2);color:var(--text);border:1px solid var(--border);font-family:'Baloo 2',cursive;font-size:.9rem;padding:10px 22px;border-radius:50px;box-shadow:0 8px 28px rgba(0,0,0,.35);transition:transform .35s;z-index:9997;pointer-events:none;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+@media(max-width:540px){.quiz-opts{grid-template-columns:1fr;}.page-controls{gap:7px;}.pcbtn{padding:7px 12px;font-size:.78rem;}}
+</style>
+</head>
+<body>
+<div class="bgc" id="bgCanvas"></div>
+<header>
+  <div class="hstars" id="hStars"></div>
+  <button class="theme-btn" id="themeBtn" onclick="toggleTheme()">🌙</button>
+  <div class="hglobe">📖</div>
+  <h1>Story Time</h1>
+  <p class="hsub">قصص ثنائية اللغة للأطفال · 4 قصص تفاعلية</p>
+  <div class="xp-strip">
+    <div class="streak">🔥 <span id="streakN">0</span> day streak</div>
+    <div class="xprow">
+      <span class="xptxt" id="xpTxt">0 XP</span>
+      <div class="xpbg"><div class="xpfill" id="xpFill" style="width:0%"></div></div>
+      <span class="xptxt">⭐ Lv <span id="lvTxt">1</span></span>
+    </div>
+  </div>
+</header>
+<div class="snav-wrap"><div class="snav-row" id="storyNav"></div></div>
+<main id="mainArea"></main>
+<div class="toast" id="toast"></div>
+<script>
+
+const STORIES = [
+{
+  id:"lion", emoji:"🦁", title:"The Little Lion", titleAr:"الأسد الصغير",
+  desc:"A brave little lion learns to roar for the first time.",
+  descAr:"أسد صغير شجاع يتعلم أن يزأر لأول مرة.",
+  level:"Beginner", ageRange:"4-7", color:"#FF8C42",
+  pages:[
+    {
+      en:"Once upon a time, there was a little lion named Leo.",
+      ar:"كان يا مكان، كان هناك أسد صغير اسمه ليو.",
+      vocab:[{en:"lion",ar:"أسد"},{en:"little",ar:"صغير"},{en:"once upon a time",ar:"كان يا مكان"}],
+      game:{sentence:"There was a little ___ named Leo.",answer:"lion",options:["lion","cat","dog","bird"]},
+      quiz:{q:"What is the lion's name?",opts:["Max","Leo","Sam","Tom"],ans:"Leo"}
+    },
+    {
+      en:"Leo wanted to roar like his father. He tried again and again.",
+      ar:"أراد ليو أن يزأر مثل والده. حاول مرة ومرة أخرى.",
+      vocab:[{en:"roar",ar:"يزأر"},{en:"father",ar:"والد"},{en:"tried",ar:"حاول"}],
+      game:{sentence:"Leo wanted to ___ like his father.",answer:"roar",options:["roar","sing","dance","fly"]},
+      quiz:{q:"Who does Leo want to be like?",opts:["his mother","his brother","his father","his friend"],ans:"his father"}
+    },
+    {
+      en:"His mother smiled and said: Practice every day, Leo!",
+      ar:"ابتسمت أمه وقالت: تدرّب كل يوم يا ليو!",
+      vocab:[{en:"smiled",ar:"ابتسمت"},{en:"practice",ar:"تدرّب"},{en:"every day",ar:"كل يوم"}],
+      game:{sentence:"Practice every ___, Leo!",answer:"day",options:["day","week","year","night"]},
+      quiz:{q:"What did his mother say?",opts:["Go to sleep","Practice every day","Stop it","Eat food"],ans:"Practice every day"}
+    },
+    {
+      en:"One morning, Leo let out a big, loud ROAR! Everyone cheered!",
+      ar:"في صباح أحد الأيام، أطلق ليو زئيراً عالياً! هتف الجميع!",
+      vocab:[{en:"morning",ar:"صباح"},{en:"loud",ar:"عالٍ"},{en:"cheered",ar:"هتفوا"}],
+      game:{sentence:"Leo let out a big, ___ ROAR!",answer:"loud",options:["loud","quiet","small","soft"]},
+      quiz:{q:"How did everyone react?",opts:["cried","ran away","cheered","slept"],ans:"cheered"}
+    }
+  ]
+},
+{
+  id:"seed", emoji:"🌱", title:"The Magic Seed", titleAr:"البذرة السحرية",
+  desc:"A little girl plants a seed and watches something wonderful grow.",
+  descAr:"فتاة صغيرة تزرع بذرة وتشاهد شيئاً رائعاً ينمو.",
+  level:"Beginner", ageRange:"4-8", color:"#66BB6A",
+  pages:[
+    {
+      en:"Sara found a small seed in the garden. It sparkled like gold!",
+      ar:"وجدت سارة بذرة صغيرة في الحديقة. كانت تلمع كالذهب!",
+      vocab:[{en:"seed",ar:"بذرة"},{en:"garden",ar:"حديقة"},{en:"sparkled",ar:"تلمع"}],
+      game:{sentence:"Sara found a small ___ in the garden.",answer:"seed",options:["seed","stone","coin","leaf"]},
+      quiz:{q:"Where did Sara find the seed?",opts:["in the house","in the market","in the garden","at school"],ans:"in the garden"}
+    },
+    {
+      en:"Sara planted the seed in the soft, warm soil and watered it gently.",
+      ar:"زرعت سارة البذرة في التربة الناعمة الدافئة وسقتها برفق.",
+      vocab:[{en:"planted",ar:"زرعت"},{en:"soil",ar:"تربة"},{en:"watered",ar:"سقتها"}],
+      game:{sentence:"Sara ___ the seed in the soil.",answer:"planted",options:["planted","found","ate","lost"]},
+      quiz:{q:"What did Sara do to the seed?",opts:["she ate it","she planted it","she lost it","she sold it"],ans:"she planted it"}
+    },
+    {
+      en:"Every day, Sara watched and waited. She felt sad when nothing happened.",
+      ar:"كل يوم، كانت سارة تراقب وتنتظر. شعرت بالحزن عندما لم يحدث شيء.",
+      vocab:[{en:"watched",ar:"راقبت"},{en:"waited",ar:"انتظرت"},{en:"sad",ar:"حزينة"}],
+      game:{sentence:"Sara watched and ___ every day.",answer:"waited",options:["waited","played","slept","danced"]},
+      quiz:{q:"How did Sara feel?",opts:["happy","excited","sad","angry"],ans:"sad"}
+    },
+    {
+      en:"One sunny morning, a tiny green shoot appeared! Sara danced with joy!",
+      ar:"في صباح مشمس، ظهر برعم أخضر صغير! رقصت سارة من شدة الفرح!",
+      vocab:[{en:"sunny",ar:"مشمس"},{en:"shoot",ar:"برعم"},{en:"joy",ar:"فرح"}],
+      game:{sentence:"Sara danced with ___!",answer:"joy",options:["joy","sadness","anger","fear"]},
+      quiz:{q:"What appeared from the soil?",opts:["a flower","a tiny green shoot","a big tree","a vegetable"],ans:"a tiny green shoot"}
+    }
+  ]
+},
+{
+  id:"market", emoji:"🛒", title:"A Day at the Market", titleAr:"يوم في السوق",
+  desc:"Youssef and his grandmother go shopping and learn about money.",
+  descAr:"يوسف وجدته يتسوقان ويتعلمان عن النقود.",
+  level:"Intermediate", ageRange:"6-10", color:"#FF7043",
+  pages:[
+    {
+      en:"Youssef went to the market with his grandmother on Friday morning.",
+      ar:"ذهب يوسف إلى السوق مع جدته صباح يوم الجمعة.",
+      vocab:[{en:"market",ar:"سوق"},{en:"grandmother",ar:"جدة"},{en:"Friday",ar:"الجمعة"}],
+      game:{sentence:"Youssef went to the ___ with his grandmother.",answer:"market",options:["market","school","park","hospital"]},
+      quiz:{q:"Who went with Youssef to the market?",opts:["his father","his mother","his grandmother","his friend"],ans:"his grandmother"}
+    },
+    {
+      en:"They bought apples, bread, and milk. The bag was very heavy!",
+      ar:"اشتروا تفاحاً وخبزاً وحليباً. كانت الحقيبة ثقيلة جداً!",
+      vocab:[{en:"bought",ar:"اشتروا"},{en:"heavy",ar:"ثقيلة"},{en:"bread",ar:"خبز"}],
+      game:{sentence:"The bag was very ___!",answer:"heavy",options:["heavy","light","small","empty"]},
+      quiz:{q:"What did they NOT buy?",opts:["apples","bread","milk","vegetables"],ans:"vegetables"}
+    },
+    {
+      en:"Grandmother gave Youssef 10 pounds. He paid 7 and got 3 pounds change.",
+      ar:"أعطت الجدة يوسف 10 جنيهات. دفع 7 وحصل على 3 جنيهات باقي.",
+      vocab:[{en:"pounds",ar:"جنيهات"},{en:"paid",ar:"دفع"},{en:"change",ar:"الباقي"}],
+      game:{sentence:"He paid and got ___ pounds change.",answer:"3",options:["3","5","10","7"]},
+      quiz:{q:"How much change did Youssef get?",opts:["5 pounds","7 pounds","3 pounds","10 pounds"],ans:"3 pounds"}
+    },
+    {
+      en:"Youssef helped his grandmother carry the bags all the way home.",
+      ar:"ساعد يوسف جدته في حمل الأكياس طوال الطريق إلى البيت.",
+      vocab:[{en:"helped",ar:"ساعد"},{en:"carry",ar:"يحمل"},{en:"all the way",ar:"طوال الطريق"}],
+      game:{sentence:"Youssef ___ his grandmother carry the bags.",answer:"helped",options:["helped","stopped","forgot","refused"]},
+      quiz:{q:"What did Youssef do?",opts:["he ran away","he helped carry bags","he lost the money","he ate the food"],ans:"he helped carry bags"}
+    }
+  ]
+},
+{
+  id:"star", emoji:"⭐", title:"The Lost Star", titleAr:"النجمة الضائعة",
+  desc:"A little star falls from the sky and finds its way back home.",
+  descAr:"نجمة صغيرة تسقط من السماء وتجد طريقها للعودة.",
+  level:"Intermediate", ageRange:"5-9", color:"#9C6FDE",
+  pages:[
+    {
+      en:"High in the night sky, a little star named Zara began to fall.",
+      ar:"في عمق السماء الليلية، بدأت نجمة صغيرة اسمها زارا في السقوط.",
+      vocab:[{en:"night sky",ar:"السماء الليلية"},{en:"star",ar:"نجمة"},{en:"fall",ar:"يسقط"}],
+      game:{sentence:"A little star named Zara began to ___.",answer:"fall",options:["fall","rise","shine","sleep"]},
+      quiz:{q:"What is the little star's name?",opts:["Luna","Zara","Stella","Nova"],ans:"Zara"}
+    },
+    {
+      en:"Zara landed in a green field. She saw a kind old man with a telescope.",
+      ar:"هبطت زارا في حقل أخضر. رأت رجلاً عجوزاً طيباً معه تلسكوب.",
+      vocab:[{en:"landed",ar:"هبطت"},{en:"field",ar:"حقل"},{en:"telescope",ar:"تلسكوب"}],
+      game:{sentence:"Zara landed in a ___.",answer:"field",options:["field","river","forest","city"]},
+      quiz:{q:"Who did Zara see in the field?",opts:["a child","a woman","a kind old man","a farmer"],ans:"a kind old man"}
+    },
+    {
+      en:"The old man said: Do not worry, little star! I will help you go home.",
+      ar:"قال الرجل العجوز: لا تقلقي أيتها النجمة! سأساعدك في العودة إلى البيت.",
+      vocab:[{en:"worry",ar:"قلق"},{en:"help",ar:"يساعد"},{en:"home",ar:"بيت"}],
+      game:{sentence:"Do not ___, little star!",answer:"worry",options:["worry","cry","run","fall"]},
+      quiz:{q:"What did the old man promise?",opts:["build a rocket","help her go home","buy her food","draw a map"],ans:"help her go home"}
+    },
+    {
+      en:"Zara flew back to the sky and shone brighter than ever. Thank you, kind man!",
+      ar:"طارت زارا عائدةً إلى السماء وأضاءت أكثر من أي وقت مضى. شكراً أيها الرجل الطيب!",
+      vocab:[{en:"flew",ar:"طارت"},{en:"brighter",ar:"أكثر إشراقاً"},{en:"kind",ar:"طيب"}],
+      game:{sentence:"Zara shone ___ than ever.",answer:"brighter",options:["brighter","darker","smaller","quieter"]},
+      quiz:{q:"What did Zara say from the sky?",opts:["Goodbye!","I am back!","Thank you, kind man!","Help me!"],ans:"Thank you, kind man!"}
+    }
+  ]
+}
+];
+
+
+let TTS_SPEED=0.82,currentStory=STORIES[0].id,pageState={},showARmap={},S=JSON.parse(localStorage.getItem('st2')||'{}');
+S.xp=S.xp||0;S.streak=S.streak||0;
+let isDark=(localStorage.getItem('st_th')||'dark')==='dark';
+
+window.addEventListener('DOMContentLoaded',()=>{
+  applyTheme();makeStars();buildNav();buildAllBooks();updateXP();switchStory(STORIES[0].id);
+  if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices();}
+});
+
+function applyTheme(){document.documentElement.setAttribute('data-theme',isDark?'dark':'light');document.getElementById('themeBtn').textContent=isDark?'🌙':'☀️';}
+function toggleTheme(){isDark=!isDark;localStorage.setItem('st_th',isDark?'dark':'light');applyTheme();}
+
+function makeStars(){
+  const c=document.getElementById('bgCanvas'),h=document.getElementById('hStars');
+  for(let i=0;i<60;i++){const s=document.createElement('div');s.className='bgs';const sz=.4+Math.random()*2;s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-delay:${Math.random()*4}s;animation-duration:${2+Math.random()*3}s;opacity:${.05+Math.random()*.4}`;c.appendChild(s);}
+  for(let i=0;i<20;i++){const s=document.createElement('div');s.className='hdot';const sz=.3+Math.random()*1.5;s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${1.5+Math.random()*2}s;`;h.appendChild(s);}
+}
+
+function buildNav(){
+  document.getElementById('storyNav').innerHTML=STORIES.map(s=>`<button class="snav" id="snav-${s.id}" onclick="switchStory('${s.id}')">${s.emoji} ${s.title}</button>`).join('');
+}
+
+function buildAllBooks(){
+  const main=document.getElementById('mainArea');
+  main.innerHTML=STORIES.map(s=>{
+    pageState[s.id]=0;showARmap[s.id]=true;
+    return `<div class="book" id="book-${s.id}">
+      <div class="book-cover" id="cover-${s.id}">
+        <div class="cover-page">
+          <div class="cover-emoji">${s.emoji}</div>
+          <div class="cover-title" style="color:${s.color}">${s.title}</div>
+          <div class="cover-title-ar">${s.titleAr}</div>
+          <div class="cover-desc">${s.desc}<br><span style="font-family:Tajawal,sans-serif;color:var(--muted)">${s.descAr}</span></div>
+          <div class="cover-meta">
+            <span class="meta-badge">📚 ${s.pages.length} pages</span>
+            <span class="meta-badge">🎯 ${s.level}</span>
+            <span class="meta-badge">👶 Ages ${s.ageRange}</span>
+          </div>
+          <button class="start-btn" style="background:${s.color}" onclick="openReader('${s.id}')">📖 Start Reading · ابدأ القراءة</button>
+        </div>
+      </div>
+      <div class="reader" id="reader-${s.id}"></div>
+    </div>`;
+  }).join('');
+}
+
+function switchStory(id){
+  speechSynthesis&&speechSynthesis.cancel();
+  currentStory=id;
+  document.querySelectorAll('.book').forEach(b=>b.classList.remove('active'));
+  document.getElementById('book-'+id).classList.add('active');
+  document.querySelectorAll('.snav').forEach(b=>{b.classList.remove('active');b.style.background='';});
+  const sc=STORIES.find(s=>s.id===id),nb=document.getElementById('snav-'+id);
+  if(nb){nb.classList.add('active');nb.style.background=sc.color;nb.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});}
+  window.scrollTo(0,0);
+}
+
+function openReader(id){
+  document.getElementById('cover-'+id).style.display='none';
+  const r=document.getElementById('reader-'+id);r.classList.add('open');
+  pageState[id]=0;renderPage(id);
+}
+
+function backToCover(id){
+  speechSynthesis&&speechSynthesis.cancel();
+  document.getElementById('cover-'+id).style.display='';
+  const r=document.getElementById('reader-'+id);r.classList.remove('open');r.innerHTML='';
+}
+
+function renderPage(id){
+  const st=STORIES.find(s=>s.id===id),pg=pageState[id],page=st.pages[pg];
+  const isLast=pg===st.pages.length-1,pct=Math.round((pg+1)/st.pages.length*100);
+  const emojiScene=getPageEmoji(id,pg);
+
+  document.getElementById('reader-'+id).innerHTML=`
+  <div class="story-progress">
+    <button class="prog-back" onclick="backToCover('${id}')">← Cover</button>
+    <div class="prog-bar-wrap"><div class="prog-bar" style="width:${pct}%;background:${st.color}"></div></div>
+    <div class="prog-pages">${pg+1} / ${st.pages.length}</div>
+  </div>
+  <div class="page-illus" style="background:linear-gradient(135deg,${st.color}22,${st.color}44);font-size:5rem">${emojiScene}</div>
+  <div class="page-text">
+    <div class="page-en" id="pen-${id}">${wrapWds(page.en)}</div>
+    <div class="page-ar" id="par-${id}" style="display:${showARmap[id]?'':'none'}">${page.ar}</div>
+  </div>
+  <div class="page-controls">
+    <button class="pcbtn btn-en" id="bEN-${id}" onclick="listenEN('${id}')">🔊 EN</button>
+    <button class="pcbtn btn-ar" id="bAR-${id}" onclick="listenAR('${id}')">🔊 AR</button>
+    <button class="pcbtn btn-both" id="bBOTH-${id}" onclick="listenBoth('${id}')">🔊 EN+AR</button>
+    <button class="pcbtn btn-show ${showARmap[id]?'on':''}" id="bSHOW-${id}" onclick="toggleARp('${id}')">👁 ${showARmap[id]?'Hide AR':'Show AR'}</button>
+  </div>
+  <div class="vocab-bar">
+    <div class="vocab-title">📝 Page Words · كلمات الصفحة</div>
+    <div class="vocab-row">${page.vocab.map(v=>`<div class="vchip" onclick="speakChip('${v.en}','${v.ar}')"><span class="ven">${v.en}</span><span class="var">${v.ar}</span></div>`).join('')}</div>
+  </div>
+  <div class="game-section">
+    <div class="game-title">🎮 Fill in the blank · أكمل الجملة</div>
+    <div class="game-sentence" id="gsent-${id}">${page.game.sentence.replace('___','<span class="blank" id="gblank">___</span>')}</div>
+    <div class="word-bank" id="gbank-${id}">${[...page.game.options].sort(()=>Math.random()-.5).map(o=>`<button class="wb-word" onclick="tryWord('${id}','${o}','${page.game.answer}')">${o}</button>`).join('')}</div>
+    <div class="game-fb" id="gfb-${id}"></div>
+    <button class="game-reset" id="greset-${id}" onclick="renderPage('${id}')">🔄 Try again</button>
+  </div>
+  <div class="quiz-section" id="qsec-${id}">
+    <div class="quiz-title">❓ Comprehension · فهم النص</div>
+    <div class="quiz-q">${page.quiz.q}</div>
+    <div class="quiz-opts">${[...page.quiz.opts].sort(()=>Math.random()-.5).map(o=>`<button class="qopt" onclick="ansQ('${id}','${o}','${page.quiz.ans}')">${o}</button>`).join('')}</div>
+    <div class="quiz-fb" id="qfb-${id}"></div>
+    <button class="quiz-nxt" id="qnxt-${id}" onclick="nextPage('${id}')">${isLast?'🏆 Finish Story!':'Next Page ➡️'}</button>
+  </div>
+  <div class="page-nav">
+    <button class="nav-arr nav-prev" ${pg===0?'disabled':''} onclick="goPage('${id}',-1)">← Prev</button>
+    <div class="pdots">${st.pages.map((_,i)=>`<div class="pdot ${i===pg?'active':''}" style="${i===pg?'background:'+st.color:''}" onclick="goPage('${id}',${i-pg})"></div>`).join('')}</div>
+    <button class="nav-arr nav-next" style="background:${st.color}" ${isLast?'disabled':''} onclick="goPage('${id}',1)">Next ➡</button>
+  </div>`;
+}
+
+function getPageEmoji(id,pg){
+  const maps={lion:["🌅🦁","😤🦁","😊💬","🌟🦁ROAR!"],seed:["✨🌱","💧🌱","😢⏳","🌸💃"],market:["🛒👵","🍎🥛🍞","💰🧮","🏠❤️"],star:["🌙⭐","🌿🔭","🌟💬","🎊✨"]};
+  const arr=maps[id]||[];
+  return arr[pg]||'📖';
+}
+
+function wrapWds(text){
+  return text.split(/(\s+)/).map(tok=>{
+    if(/^\s+$/.test(tok))return tok;
+    const c=tok.replace(/[.,!?;:'"]/g,'');
+    return `<span class="w" onclick="speakW('${c}')">${tok}</span>`;
+  }).join('');
+}
+
+function tryWord(id,word,answer){
+  const blank=document.getElementById('gblank'),fb=document.getElementById('gfb-'+id),reset=document.getElementById('greset-'+id);
+  if(!blank)return;
+  document.querySelectorAll(`#gbank-${id} .wb-word`).forEach(b=>{if(b.textContent===word)b.classList.add('used');});
+  if(word===answer){
+    blank.textContent=word;blank.classList.add('filled');blank.classList.remove('wrong');
+    fb.textContent='🎉 Correct! ممتاز!';confetti();addXP(8);
+  } else {
+    blank.classList.add('wrong');setTimeout(()=>blank.classList.remove('wrong'),400);
+    fb.textContent='❌ Try another word!';reset.style.display='block';
+  }
+}
+
+function ansQ(id,chosen,correct){
+  document.querySelectorAll(`#qsec-${id} .qopt`).forEach(b=>{
+    if(b.textContent.trim()===correct)b.classList.add('ok');
+    else if(b.textContent.trim()===chosen&&chosen!==correct)b.classList.add('no');
+    b.disabled=true;
+  });
+  const fb=document.getElementById('qfb-'+id),nxt=document.getElementById('qnxt-'+id);
+  if(chosen===correct){fb.textContent='🎉 Well done! أحسنت!';addXP(15);confetti();}
+  else fb.textContent=`❌ Answer: ${correct}`;
+  nxt.style.display='block';
+}
+
+function nextPage(id){
+  const st=STORIES.find(s=>s.id===id);
+  if(pageState[id]>=st.pages.length-1){showCompletion(id);return;}
+  goPage(id,1);
+}
+
+function goPage(id,delta){
+  speechSynthesis&&speechSynthesis.cancel();
+  const st=STORIES.find(s=>s.id===id);
+  pageState[id]=Math.max(0,Math.min(st.pages.length-1,pageState[id]+delta));
+  renderPage(id);
+  window.scrollTo(0,document.getElementById('reader-'+id).getBoundingClientRect().top+window.scrollY-20);
+}
+
+function showCompletion(id){
+  const st=STORIES.find(s=>s.id===id);
+  addXP(50);
+  document.getElementById('reader-'+id).innerHTML=`
+  <div class="completion-wrap">
+    <div class="comp-trophy">🏆</div>
+    <div class="comp-title" style="color:${st.color}">Story Complete!</div>
+    <div class="comp-sub">انتهيت من "${st.title}" · ${st.titleAr}</div>
+    <div class="comp-stars">⭐⭐⭐</div>
+    <div class="comp-btns">
+      <button class="comp-btn" style="background:${st.color}" onclick="pageState['${id}']=0;renderPage('${id}')">🔄 Read Again</button>
+      <button class="comp-btn" style="background:linear-gradient(135deg,#9C6FDE,#4ECDC4)" onclick="backToCover('${id}')">📚 All Stories</button>
+    </div>
+  </div>`;
+  confetti(60);
+}
+
+function getBestVoice(lang){
+  if(!window.speechSynthesis)return null;
+  const vs=speechSynthesis.getVoices();
+  if(lang==='ar')return vs.find(v=>v.lang==='ar-EG'&&v.localService)||vs.find(v=>v.lang==='ar-EG')||vs.find(v=>v.lang==='ar-SA')||vs.find(v=>v.lang.startsWith('ar'));
+  return vs.find(v=>v.lang==='en-US'&&v.localService)||vs.find(v=>v.lang==='en-US')||vs.find(v=>v.lang.startsWith('en'));
+}
+
+function tts(text,lang,rate,pitch){
+  return new Promise(res=>{
+    if(!window.speechSynthesis){res();return;}
+    const ut=new SpeechSynthesisUtterance(text);
+    ut.lang=lang==='ar'?'ar-EG':'en-US';ut.rate=rate||TTS_SPEED;ut.pitch=pitch||1.05;
+    const v=getBestVoice(lang);if(v)ut.voice=v;
+    ut.onend=()=>res();ut.onerror=()=>res();
+    speechSynthesis.speak(ut);
+  });
+}
+
+function delay(ms){return new Promise(r=>setTimeout(r,ms));}
+
+function setBtns(id,dis){['EN','AR','BOTH'].forEach(t=>{const b=document.getElementById('b'+t+'-'+id);if(b)b.disabled=dis;});}
+function hlEN(id,on){const el=document.getElementById('pen-'+id);if(el)el.querySelectorAll('.w').forEach(w=>w.classList.toggle('hl',on));}
+function hlAR(id,on){const el=document.getElementById('par-'+id);if(el)el.classList.toggle('hl-ar',on);}
+
+async function listenEN(id){
+  if(!window.speechSynthesis)return;
+  speechSynthesis.cancel();
+  const page=STORIES.find(s=>s.id===id).pages[pageState[id]];
+  setBtns(id,true);hlEN(id,true);
+  await tts(page.en,'en',TTS_SPEED,1.08);
+  hlEN(id,false);setBtns(id,false);
+}
+
+async function listenAR(id){
+  if(!window.speechSynthesis)return;
+  speechSynthesis.cancel();
+  const page=STORIES.find(s=>s.id===id).pages[pageState[id]];
+  const arEl=document.getElementById('par-'+id);if(arEl)arEl.style.display='';
+  setBtns(id,true);hlAR(id,true);
+  await tts(page.ar,'ar',TTS_SPEED*0.9,1.0);
+  hlAR(id,false);setBtns(id,false);
+}
+
+async function listenBoth(id){
+  if(!window.speechSynthesis)return;
+  speechSynthesis.cancel();
+  const page=STORIES.find(s=>s.id===id).pages[pageState[id]];
+  const arEl=document.getElementById('par-'+id);if(arEl)arEl.style.display='';
+  setBtns(id,true);
+  hlEN(id,true);hlAR(id,false);
+  await tts(page.en,'en',TTS_SPEED,1.05);
+  hlEN(id,false);await delay(400);
+  hlAR(id,true);
+  await tts(page.ar,'ar',TTS_SPEED*0.9,1.0);
+  hlAR(id,false);setBtns(id,false);
+}
+
+function speakW(word){if(!window.speechSynthesis)return;speechSynthesis.cancel();tts(word,'en',0.75,1.15);}
+function speakChip(en,ar){if(!window.speechSynthesis)return;speechSynthesis.cancel();tts(en,'en',0.78,1.1).then(()=>setTimeout(()=>tts(ar,'ar',0.78,1.0),200));}
+
+function toggleARp(id){
+  showARmap[id]=!showARmap[id];
+  const el=document.getElementById('par-'+id),btn=document.getElementById('bSHOW-'+id);
+  if(el)el.style.display=showARmap[id]?'':'none';
+  if(btn){btn.classList.toggle('on',showARmap[id]);btn.textContent=showARmap[id]?'👁 Hide AR':'👁 Show AR';}
+}
+
+function addXP(n){S.xp+=n;localStorage.setItem('st2',JSON.stringify(S));updateXP();}
+function updateXP(){
+  const lv=Math.floor(S.xp/100)+1,pct=S.xp%100;
+  document.getElementById('xpTxt').textContent=S.xp+' XP';
+  document.getElementById('xpFill').style.width=pct+'%';
+  document.getElementById('lvTxt').textContent=lv;
+  document.getElementById('streakN').textContent=S.streak;
+}
+
+function confetti(n=22){
+  const cls=['#FF6B6B','#FFE66D','#4ECDC4','#AB47BC','#FF8C42','#66BB6A','#29B6F6'];
+  for(let i=0;i<n;i++){const p=document.createElement('div');p.className='cp';const sz=7+Math.random()*7;p.style.cssText=`left:${Math.random()*100}vw;top:-10px;background:${cls[~~(Math.random()*cls.length)]};width:${sz}px;height:${sz}px;animation-delay:${Math.random()*1.1}s;animation-duration:${2+Math.random()}s;`;document.body.appendChild(p);setTimeout(()=>p.remove(),3800);}
+}
+
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+
+</script>
+</body>
+</html>
